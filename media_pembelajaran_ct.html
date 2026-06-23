@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berpikir Komputasional | Media Pembelajaran Informatika</title>
+    <style>
+        /* ==========================================================================
+           CSS VARIABLES & DESIGN SYSTEM
+           ========================================================================== */
+        :root {
+            --navy: #0F172A;
+            --blue: #2563EB;
+            --blue-hover: #1D4ED8;
+            --light-blue: #DBEAFE;
+            --white: #FFFFFF;
+            --bg-color: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-gray: #64748B;
+            --success: #10B981;
+            --error: #EF4444;
+            --warning: #F59E0B;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-md: 0.5rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            --transition: all 0.3s ease;
+        }
+
+        /* ==========================================================================
+           RESET & BASE STYLES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            color: var(--navy);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        p { margin-bottom: 1rem; }
+
+        button {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        button:focus-visible {
+            box-shadow: 0 0 0 3px var(--light-blue), 0 0 0 5px var(--blue);
+        }
+
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 1rem; }
+        .mb-2 { margin-bottom: 1rem; }
+
+        /* ==========================================================================
+           LAYOUT & NAVIGATION
+           ========================================================================== */
+        nav {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-brand {
+            font-size: 1.25rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links button {
+            background: transparent;
+            color: var(--light-blue);
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 0.5rem 0.75rem;
+            border-radius: var(--radius-md);
+        }
+
+        .nav-links button:hover, .nav-links button.active {
+            color: var(--white);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-controls button {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-controls button:hover { background: rgba(255, 255, 255, 0.2); }
+
+        .hamburger { display: none; }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: calc(100vh - 150px);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           COMPONENTS (Cards, Buttons, Progress)
+           ========================================================================== */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+        .btn-primary {
+            background-color: var(--blue);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: bold;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 48px; /* Accessible touch target */
+        }
+
+        .btn-primary:hover { background-color: var(--blue-hover); transform: scale(1.02); }
+        .btn-primary:active { transform: scale(0.98); }
+
+        .btn-secondary {
+            background-color: var(--light-blue);
+            color: var(--blue);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: bold;
+        }
+        .btn-secondary:hover { background-color: #BFDBFE; }
+
+        .badge {
+            background: var(--success);
+            color: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* Grid Layouts */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+
+        /* Progress Dashboard */
+        .dashboard-stats {
+            background: var(--navy);
+            color: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .progress-circle {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(var(--blue) 0%, rgba(255,255,255,0.1) 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-circle::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: var(--navy);
+            border-radius: 50%;
+        }
+
+        .progress-value {
+            position: relative;
+            z-index: 1;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* ==========================================================================
+           INTERACTIVE ELEMENTS (Drag & Drop, Games)
+           ========================================================================== */
+        /* Dekomposisi */
+        .decomp-box {
+            background: var(--light-blue);
+            border: 2px dashed var(--blue);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--blue);
+        }
+        .decomp-box.done { background: var(--success); border-color: var(--success); color: var(--white); }
+
+        /* Pengenalan Pola */
+        .pattern-game input {
+            padding: 1rem;
+            font-size: 1.25rem;
+            border: 2px solid var(--light-blue);
+            border-radius: var(--radius-md);
+            width: 100px;
+            text-align: center;
+        }
+        .pattern-game input:focus { border-color: var(--blue); }
+
+        /* Drag & Drop General */
+        .drag-container { display: flex; gap: 2rem; margin-top: 2rem; }
+        .drag-items { flex: 1; display: flex; flex-direction: column; gap: 1rem; }
+        .drop-zones { flex: 1; display: flex; flex-direction: column; gap: 1rem; }
+        
+        .draggable {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            cursor: grab;
+            border: 1px solid #e2e8f0;
+            user-select: none;
+            touch-action: none; /* Important for touch devices */
+        }
+        .draggable:active { cursor: grabbing; transform: scale(0.98); }
+        .draggable.dragging { opacity: 0.5; }
+
+        .drop-zone {
+            background: var(--bg-color);
+            border: 2px dashed #cbd5e1;
+            border-radius: var(--radius-md);
+            min-height: 100px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+        .drop-zone.drag-over { background: var(--light-blue); border-color: var(--blue); }
+
+        /* Algoritma Sortable */
+        .sortable-list { list-style: none; padding: 0; }
+        .sortable-list li {
+            background: var(--white);
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: grab;
+        }
+        .sortable-list li::before {
+            content: "☰";
+            color: var(--text-gray);
+        }
+
+        /* Quiz */
+        .quiz-option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: var(--white);
+            border: 2px solid var(--light-blue);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+        .quiz-option:hover { background: var(--light-blue); border-color: var(--blue); }
+        .quiz-option.correct { background: var(--success); color: white; border-color: var(--success); }
+        .quiz-option.wrong { background: var(--error); color: white; border-color: var(--error); }
+
+        /* Certificate */
+        .certificate {
+            background: linear-gradient(135deg, var(--navy), var(--blue));
+            color: var(--white);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            border: 8px solid var(--light-blue);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+        }
+
+        /* ==========================================================================
+           RESPONSIVE DESIGN
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+                background: none;
+                border: none;
+                color: var(--white);
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--navy);
+                flex-direction: column;
+                gap: 0;
+                display: none;
+            }
+            .nav-links.show { display: flex; }
+            .nav-links button { padding: 1rem 2rem; border-radius: 0; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+            
+            .grid-2, .grid-4, .drag-container { grid-template-columns: 1fr; flex-direction: column; }
+            .dashboard-stats { flex-direction: column; text-align: center; gap: 2rem; }
+            
+            main { padding: 1rem; }
+            .card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION MODULE -->
+    <nav>
+        <div class="nav-brand">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            Informatika CT
+        </div>
+        <div class="hamburger" id="hamburgerBtn">☰</div>
+        <div class="nav-links" id="navLinks">
+            <button onclick="router.navigate('beranda')" class="active" id="nav-beranda">Beranda</button>
+            <button onclick="router.navigate('dekomposisi')" id="nav-dekomposisi">Dekomposisi</button>
+            <button onclick="router.navigate('pola')" id="nav-pola">Pengenalan Pola</button>
+            <button onclick="router.navigate('abstraksi')" id="nav-abstraksi">Abstraksi</button>
+            <button onclick="router.navigate('algoritma')" id="nav-algoritma">Algoritma</button>
+            <button onclick="router.navigate('latihan')" id="nav-latihan">Latihan HOTS</button>
+            <button onclick="router.navigate('refleksi')" id="nav-refleksi">Refleksi</button>
+            <button onclick="router.navigate('pengembang')" id="nav-pengembang">Pengembang</button>
+        </div>
+        <div class="nav-controls">
+            <button id="btnAudio" title="Toggle Audio" aria-label="Toggle Audio">🔊</button>
+            <button id="btnFullscreen" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">⛶</button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main>
+        <!-- HALAMAN 1: BERANDA -->
+        <section id="page-beranda">
+            <div class="dashboard-stats">
+                <div>
+                    <h2>Selamat Datang, Pelajar Hebat! 👋</h2>
+                    <p>Mari belajar menyelesaikan masalah sehari-hari dengan Berpikir Komputasional.</p>
+                    <button class="btn-primary" onclick="startLearning()">Mulai Belajar Sekarang</button>
+                </div>
+                <div class="progress-circle" id="mainProgressCircle">
+                    <span class="progress-value" id="mainProgressText">0%</span>
+                </div>
+            </div>
+
+            <h3 class="mb-2">Materi Pembelajaran</h3>
+            <div class="grid-4">
+                <div class="card text-center" onclick="router.navigate('dekomposisi')" style="cursor:pointer">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🧩</div>
+                    <h4>Dekomposisi</h4>
+                    <p class="badge" id="badge-dekomposisi" style="background:var(--text-gray)">Belum Selesai</p>
+                </div>
+                <div class="card text-center" onclick="router.navigate('pola')" style="cursor:pointer">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🔍</div>
+                    <h4>Pengenalan Pola</h4>
+                    <p class="badge" id="badge-pola" style="background:var(--text-gray)">Belum Selesai</p>
+                </div>
+                <div class="card text-center" onclick="router.navigate('abstraksi')" style="cursor:pointer">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🎯</div>
+                    <h4>Abstraksi</h4>
+                    <p class="badge" id="badge-abstraksi" style="background:var(--text-gray)">Belum Selesai</p>
+                </div>
+                <div class="card text-center" onclick="router.navigate('algoritma')" style="cursor:pointer">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">⚙️</div>
+                    <h4>Algoritma</h4>
+                    <p class="badge" id="badge-algoritma" style="background:var(--text-gray)">Belum Selesai</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 2: DEKOMPOSISI -->
+        <section id="page-dekomposisi" class="hidden">
+            <div class="card mb-2">
+                <h2>🧩 Dekomposisi</h2>
+                <p><strong>Pengertian:</strong> Memecah masalah besar dan kompleks menjadi bagian-bagian kecil yang lebih mudah dikelola dan diselesaikan.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Contoh Kasus</h3>
+                    <p>Sekolah akan mengadakan <strong>Pentas Seni</strong>. Ini masalah yang sangat besar! Mari kita dekomposisi (pecah).</p>
+                    <div style="background: var(--light-blue); padding: 1rem; border-radius: var(--radius-md); text-align: center; margin-bottom: 1rem; font-weight: bold;">
+                        PENTAS SENI SEKOLAH
+                    </div>
+                    <div style="text-align: center; font-size: 1.5rem;">⬇️</div>
+                    <div class="grid-2" style="gap: 0.5rem; margin-top: 1rem;">
+                        <div class="card text-center" style="padding: 1rem;">Perizinan</div>
+                        <div class="card text-center" style="padding: 1rem;">Dana</div>
+                        <div class="card text-center" style="padding: 1rem;">Konsumsi</div>
+                        <div class="card text-center" style="padding: 1rem;">Acara</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Mini Simulasi: Bersihkan Kelas</h3>
+                    <p>Klik kotak di bawah ini untuk memecah masalah "Membersihkan Kelas" menjadi tugas-tugas kecil!</p>
+                    <button class="btn-primary mb-2" id="btn-decomp-sim" onclick="decompSim.start()">Mulai Pecah Masalah</button>
+                    
+                    <div id="decomp-area" class="grid-2 hidden">
+                        <!-- Filled via JS -->
+                    </div>
+                    <div id="decomp-msg" class="text-center mt-2" style="color: var(--success); font-weight: bold;"></div>
+                </div>
+            </div>
+            <div class="text-center mt-2">
+                <button class="btn-primary" onclick="markMateriDone('dekomposisi'); router.navigate('pola')">Selesai & Lanjut ke Pola ➡️</button>
+            </div>
+        </section>
+
+        <!-- HALAMAN 3: PENGENALAN POLA -->
+        <section id="page-pola" class="hidden">
+            <div class="card mb-2">
+                <h2>🔍 Pengenalan Pola</h2>
+                <p><strong>Pengertian:</strong> Mencari kesamaan, tren, atau keteraturan dalam data atau masalah yang dapat membantu kita membuat prediksi atau solusi cepat.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Contoh Kasus</h3>
+                    <p>Data keterlambatan siswa kelas X selama seminggu:</p>
+                    <ul>
+                        <li>Senin: 15 siswa (Upacara)</li>
+                        <li>Selasa: 2 siswa</li>
+                        <li>Rabu: 3 siswa</li>
+                        <li>Kamis: 2 siswa</li>
+                        <li>Jumat: 4 siswa</li>
+                    </ul>
+                    <p><strong>Pola yang ditemukan:</strong> Tingkat keterlambatan melonjak pada hari Senin karena ada kegiatan upacara. Solusi: Berangkat lebih awal di hari Senin.</p>
+                </div>
+
+                <div class="card pattern-game text-center">
+                    <h3>Mini Game: Tebak Pola</h3>
+                    <p>Tentukan angka selanjutnya dari deret berikut:</p>
+                    
+                    <div id="pattern-q1" class="mb-2">
+                        <h4>2, 4, 6, 8, <input type="number" id="ans-pola-1"></h4>
+                        <button class="btn-secondary mt-2" onclick="polaGame.check(1, 10)">Cek Jawaban</button>
+                        <span id="res-pola-1" style="margin-left: 1rem; font-weight:bold;"></span>
+                    </div>
+
+                    <div id="pattern-q2" class="mb-2 hidden">
+                        <h4>3, 6, 9, 12, <input type="number" id="ans-pola-2"></h4>
+                        <button class="btn-secondary mt-2" onclick="polaGame.check(2, 15)">Cek Jawaban</button>
+                        <span id="res-pola-2" style="margin-left: 1rem; font-weight:bold;"></span>
+                    </div>
+                    
+                    <div id="pattern-q3" class="mb-2 hidden">
+                        <h4>5, 10, 15, 20, <input type="number" id="ans-pola-3"></h4>
+                        <button class="btn-secondary mt-2" onclick="polaGame.check(3, 25)">Cek Jawaban</button>
+                        <span id="res-pola-3" style="margin-left: 1rem; font-weight:bold;"></span>
+                    </div>
+                    <div id="pattern-success" class="hidden" style="color:var(--success); font-weight:bold; font-size:1.2rem;">Luar Biasa! Anda mengenali polanya.</div>
+                </div>
+            </div>
+            <div class="text-center mt-2">
+                <button class="btn-primary" onclick="markMateriDone('pola'); router.navigate('abstraksi')">Selesai & Lanjut ke Abstraksi ➡️</button>
+            </div>
+        </section>
+
+        <!-- HALAMAN 4: ABSTRAKSI -->
+        <section id="page-abstraksi" class="hidden">
+            <div class="card mb-2">
+                <h2>🎯 Abstraksi</h2>
+                <p><strong>Pengertian:</strong> Memilih informasi yang penting dan mengabaikan detail yang tidak relevan agar fokus pada penyelesaian masalah.</p>
+            </div>
+
+            <div class="card">
+                <h3>Latihan Abstraksi: Mencari Rute ke Sekolah</h3>
+                <p>Kelompokkan informasi di bawah ini. Mana yang PENTING untuk menentukan rute, dan mana yang TIDAK PENTING? (Klik item, lalu klik kotak tujuan)</p>
+                
+                <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom: 1rem;" id="abs-items">
+                    <!-- Items generated by JS -->
+                </div>
+
+                <div class="grid-2">
+                    <div class="drop-zone" id="zone-penting" onclick="absGame.handleZoneClick('penting')">
+                        <h4 style="color:var(--success)">✅ PENTING</h4>
+                    </div>
+                    <div class="drop-zone" id="zone-tidak" onclick="absGame.handleZoneClick('tidak')">
+                        <h4 style="color:var(--error)">❌ TIDAK PENTING</h4>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-2">
+                    <button class="btn-secondary" onclick="absGame.check()">Periksa Jawaban</button>
+                    <p id="abs-feedback" class="mt-2 font-weight-bold"></p>
+                </div>
+            </div>
+            <div class="text-center mt-2">
+                <button class="btn-primary" onclick="markMateriDone('abstraksi'); router.navigate('algoritma')">Selesai & Lanjut ke Algoritma ➡️</button>
+            </div>
+        </section>
+
+        <!-- HALAMAN 5: ALGORITMA -->
+        <section id="page-algoritma" class="hidden">
+            <div class="card mb-2">
+                <h2>⚙️ Algoritma</h2>
+                <p><strong>Pengertian:</strong> Langkah-langkah atau instruksi yang terurut dan logis untuk menyelesaikan sebuah masalah.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Contoh: Membuat Mie Instan</h3>
+                    <p>Sebuah algoritma harus berurutan. Jika terbalik (misal bumbu dulu baru direbus tanpa air), hasilnya akan salah.</p>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%232563EB'><path d='M20 70 Q50 90 80 70 L80 40 Q50 60 20 40 Z'/><path d='M20 40 Q50 20 80 40 Q50 60 20 40 Z' fill='%23DBEAFE'/><text x='35' y='30' font-size='15'>MIE</text></svg>" alt="Ilustrasi Mie" style="width:100px; display:block; margin:auto;">
+                </div>
+                
+                <div class="card">
+                    <h3>Drag & Drop: Urutkan Algoritma</h3>
+                    <p>Sentuh/Klik dan tahan lalu geser untuk mengurutkan langkah membuat mie instan dengan benar.</p>
+                    
+                    <ul class="sortable-list" id="algo-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                    
+                    <button class="btn-secondary mt-2" onclick="algoGame.check()">Periksa Urutan</button>
+                    <p id="algo-feedback" class="mt-2" style="font-weight:bold;"></p>
+                </div>
+            </div>
+            <div class="text-center mt-2">
+                <button class="btn-primary" onclick="markMateriDone('algoritma'); router.navigate('latihan')">Selesai & Mulai Latihan HOTS ➡️</button>
+            </div>
+        </section>
+
+        <!-- HALAMAN 6: LATIHAN HOTS -->
+        <section id="page-latihan" class="hidden">
+            <div id="quiz-intro" class="card text-center">
+                <h2>📝 Latihan Evaluasi HOTS</h2>
+                <p>Uji pemahaman Anda tentang Berpikir Komputasional melalui 15 studi kasus kehidupan sehari-hari.</p>
+                <p>Dapatkan skor ≥ 80 untuk mendapatkan <strong>Sertifikat Digital</strong>!</p>
+                <button class="btn-primary mt-2" onclick="quizEngine.start()">Mulai Kuis</button>
+            </div>
+
+            <div id="quiz-container" class="card hidden">
+                <div style="display:flex; justify-content:space-between; margin-bottom:1rem; border-bottom:2px solid var(--light-blue); padding-bottom:1rem;">
+                    <span id="quiz-progress" style="font-weight:bold; color:var(--text-gray);">Soal 1 / 15</span>
+                    <span id="quiz-score-live" style="font-weight:bold; color:var(--blue);">Skor Sementara: 0</span>
+                </div>
+                <h3 id="quiz-question" class="mb-2">Pertanyaan</h3>
+                <div id="quiz-options">
+                    <!-- Buttons JS -->
+                </div>
+            </div>
+
+            <div id="quiz-result" class="hidden mt-2">
+                <div class="card text-center">
+                    <h2>Kuis Selesai! 🎉</h2>
+                    <p>Skor Akhir Anda:</p>
+                    <h1 style="font-size: 4rem; color: var(--blue);" id="final-score">0</h1>
+                    
+                    <div id="cert-container" class="hidden mt-2 mb-2">
+                        <div class="certificate">
+                            <h2 style="color:white">SERTIFIKAT PENCAPAIAN</h2>
+                            <p>Diberikan kepada:</p>
+                            <h3 style="color:var(--warning); font-size:2rem; margin:1rem 0;">Pelajar Informatika Hebat</h3>
+                            <p>Telah berhasil menguasai konsep dasar Berpikir Komputasional.</p>
+                            <p style="font-size:0.8rem; margin-top:2rem;">© 2026 Media Pembelajaran Informatika</p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-secondary" onclick="quizEngine.start()">Ulangi Kuis</button>
+                    <button class="btn-primary" onclick="router.navigate('refleksi')">Lanjut Refleksi</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 7: REFLEKSI -->
+        <section id="page-refleksi" class="hidden">
+            <div class="card">
+                <h2>🤔 Jurnal Refleksi</h2>
+                <p>Evaluasi pemahaman Anda setelah mempelajari modul ini.</p>
+                
+                <form id="form-refleksi" onsubmit="reflEngine.submit(event)">
+                    <div class="mb-2 mt-2">
+                        <h4>Checklist Pemahaman Konsep:</h4>
+                        <label style="display:block; margin-top:0.5rem;"><input type="checkbox" id="chk-dekom"> Saya memahami <strong>Dekomposisi</strong></label>
+                        <label style="display:block; margin-top:0.5rem;"><input type="checkbox" id="chk-pola"> Saya memahami <strong>Pengenalan Pola</strong></label>
+                        <label style="display:block; margin-top:0.5rem;"><input type="checkbox" id="chk-abs"> Saya memahami <strong>Abstraksi</strong></label>
+                        <label style="display:block; margin-top:0.5rem;"><input type="checkbox" id="chk-algo"> Saya memahami <strong>Algoritma</strong></label>
+                    </div>
+
+                    <div class="mb-2">
+                        <h4>Bagaimana perasaan Anda belajar hari ini?</h4>
+                        <div style="display:flex; gap:1rem; margin-top:0.5rem;">
+                            <label><input type="radio" name="emoji" value="Sangat Paham" required> 😀 Sangat Paham</label>
+                            <label><input type="radio" name="emoji" value="Cukup Paham"> 🙂 Cukup Paham</label>
+                            <label><input type="radio" name="emoji" value="Masih Belajar"> 😐 Masih Belajar</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <h4>Bagaimana berpikir komputasional membantu Anda?</h4>
+                        <textarea id="ref-text" rows="4" style="width:100%; padding:0.5rem; border:1px solid var(--text-gray); border-radius:var(--radius-md);" placeholder="Tulis pendapatmu di sini..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Simpan Refleksi</button>
+                </form>
+
+                <div id="refl-result" class="hidden mt-2" style="background:var(--light-blue); padding:1rem; border-radius:var(--radius-md);">
+                    <h3 style="color:var(--blue)">Terima kasih atas refleksinya!</h3>
+                    <p>Status Anda: <span id="res-emoji" style="font-weight:bold;"></span></p>
+                    <p>Catatan: <span id="res-catatan" style="font-style:italic;"></span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 8: PENGEMBANG -->
+        <section id="page-pengembang" class="hidden">
+            <div class="card" style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <div style="width:120px; height:120px; background:var(--navy); color:var(--white); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:4rem; margin:0 auto 1rem auto; border:4px solid var(--light-blue);">
+                    👨‍💻
+                </div>
+                <h2>Alauddin Al Ayubi</h2>
+                <h4 style="color: var(--text-gray); margin-bottom: 1.5rem;">Guru Informatika SMK | Author | Developer</h4>
+                
+                <div style="text-align: left; background: var(--bg-color); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+                    <p>Media pembelajaran interaktif <strong>"Berpikir Komputasional untuk Menyelesaikan Masalah Sehari-hari"</strong> ini dikembangkan sebagai sarana pembelajaran Informatika yang menarik, interaktif, dan mudah dipahami oleh peserta didik.</p>
+                    <p>Media ini dirancang untuk membantu siswa memahami konsep dekomposisi, pengenalan pola, abstraksi, dan algoritma melalui simulasi, eksplorasi, serta latihan berbasis masalah kontekstual.</p>
+                </div>
+
+                <h4 style="text-align:left;">Tujuan Pengembangan:</h4>
+                <ul style="text-align: left; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                    <li>Meningkatkan kemampuan berpikir komputasional peserta didik.</li>
+                    <li>Melatih keterampilan pemecahan masalah secara sistematis.</li>
+                    <li>Mendorong pembelajaran Informatika yang aktif dan menyenangkan.</li>
+                    <li>Mendukung implementasi pembelajaran berbasis teknologi digital.</li>
+                </ul>
+
+                <button class="btn-primary" onclick="router.navigate('beranda')">Kembali ke Beranda</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>Media Pembelajaran Informatika</strong></p>
+        <p style="font-size: 0.875rem; margin-top:0.5rem; color:var(--text-gray);">Designed and Developed by Alauddin Al Ayubi</p>
+        <p style="font-size: 0.875rem; color:var(--text-gray);">© 2026 All Rights Reserved.</p>
+    </footer>
+
+    <!-- ==========================================================================
+         JAVASCRIPT MODULES
+         ========================================================================== -->
+    <script>
+        /**
+         * 1. LOCAL STORAGE MODULE
+         */
+        const storage = {
+            key: 'ct_progress_v1',
+            data: { materi: {}, quizScore: 0, reflection: null },
+            load: function() {
+                const saved = localStorage.getItem(this.key);
+                if(saved) this.data = JSON.parse(saved);
+                this.updateUI();
+            },
+            save: function() {
+                localStorage.setItem(this.key, JSON.stringify(this.data));
+                this.updateUI();
+            },
+            updateUI: function() {
+                let completed = 0;
+                const topics = ['dekomposisi', 'pola', 'abstraksi', 'algoritma'];
+                topics.forEach(t => {
+                    const badge = document.getElementById(`badge-${t}`);
+                    if(this.data.materi[t]) {
+                        completed++;
+                        if(badge) {
+                            badge.textContent = "Selesai";
+                            badge.style.background = "var(--success)";
+                        }
+                    }
+                });
+                
+                // Update circle
+                const percentage = (completed / 4) * 100;
+                const circle = document.getElementById('mainProgressCircle');
+                const text = document.getElementById('mainProgressText');
+                if(circle && text) {
+                    circle.style.background = `conic-gradient(var(--blue) ${percentage}%, rgba(255,255,255,0.1) 0%)`;
+                    text.textContent = `${percentage}%`;
+                }
+
+                // If reflection is done, populate form
+                if(this.data.reflection) {
+                    document.getElementById('refl-result').classList.remove('hidden');
+                    document.getElementById('form-refleksi').classList.add('hidden');
+                    document.getElementById('res-emoji').textContent = this.data.reflection.emoji;
+                    document.getElementById('res-catatan').textContent = this.data.reflection.text;
+                }
+            }
+        };
+
+        function markMateriDone(materi) {
+            storage.data.materi[materi] = true;
+            storage.save();
+            audio.playSuccess();
+        }
+
+        /**
+         * 2. AUDIO ENGINE MODULE (Web Audio API)
+         */
+        const audio = {
+            ctx: null,
+            enabled: true,
+            init: function() {
+                if(!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if(this.ctx.state === 'suspended') this.ctx.resume();
+            },
+            toggle: function() {
+                this.enabled = !this.enabled;
+                document.getElementById('btnAudio').textContent = this.enabled ? '🔊' : '🔇';
+            },
+            playTone: function(freq, type, duration, vol=0.1) {
+                if(!this.enabled || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                
+                gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+                
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                
+                osc.start();
+                osc.stop(this.ctx.currentTime + duration);
+            },
+            playClick: function() { this.playTone(600, 'sine', 0.1, 0.05); },
+            playCorrect: function() {
+                this.playTone(600, 'sine', 0.1, 0.1);
+                setTimeout(() => this.playTone(800, 'sine', 0.15, 0.1), 100);
+            },
+            playWrong: function() {
+                this.playTone(300, 'triangle', 0.2, 0.1);
+                setTimeout(() => this.playTone(200, 'triangle', 0.3, 0.1), 150);
+            },
+            playSuccess: function() {
+                const notes = [440, 554, 659, 880]; // A major chord arpeggio
+                notes.forEach((freq, i) => {
+                    setTimeout(() => this.playTone(freq, 'sine', 0.3, 0.1), i * 100);
+                });
+            }
+        };
+
+        document.getElementById('btnAudio').addEventListener('click', () => audio.toggle());
+
+        /**
+         * 3. NAVIGATION & ROUTER MODULE
+         */
+        const router = {
+            pages: ['beranda', 'dekomposisi', 'pola', 'abstraksi', 'algoritma', 'latihan', 'refleksi', 'pengembang'],
+            navigate: function(pageId) {
+                audio.init();
+                audio.playClick();
+                window.scrollTo(0,0);
+                
+                // Hide all
+                this.pages.forEach(p => {
+                    document.getElementById(`page-${p}`).classList.add('hidden');
+                    document.getElementById(`nav-${p}`)?.classList.remove('active');
+                });
+                
+                // Show target
+                document.getElementById(`page-${pageId}`).classList.remove('hidden');
+                document.getElementById(`nav-${pageId}`)?.classList.add('active');
+
+                // Close mobile menu
+                document.getElementById('navLinks').classList.remove('show');
+            }
+        };
+
+        function startLearning() {
+            audio.init();
+            router.navigate('dekomposisi');
+        }
+
+        // Hamburger Menu Logic
+        document.getElementById('hamburgerBtn').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('show');
+        });
+
+        /**
+         * 4. FULLSCREEN MODULE
+         */
+        const fullscreenBtn = document.getElementById('btnFullscreen');
+        fullscreenBtn.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => console.log(err));
+                fullscreenBtn.textContent = '🗗';
+            } else {
+                document.exitFullscreen();
+                fullscreenBtn.textContent = '⛶';
+            }
+        });
+
+        /**
+         * 5. MATERI MODULES (Interactive elements)
+         */
+
+        // 5A. Dekomposisi
+        const decompSim = {
+            steps: ["Menyapu Lantai", "Mengepel", "Membersihkan Kaca", "Menghapus Papan"],
+            start: function() {
+                const area = document.getElementById('decomp-area');
+                area.innerHTML = '';
+                area.classList.remove('hidden');
+                document.getElementById('decomp-msg').textContent = "";
+                document.getElementById('btn-decomp-sim').classList.add('hidden');
+                
+                this.steps.forEach((step, i) => {
+                    const div = document.createElement('div');
+                    div.className = 'decomp-box';
+                    div.textContent = `Tugas ${i+1}`;
+                    div.onclick = () => {
+                        if(!div.classList.contains('done')) {
+                            div.classList.add('done');
+                            div.textContent = step;
+                            audio.playCorrect();
+                            this.checkAll();
+                        }
+                    };
+                    area.appendChild(div);
+                });
+            },
+            checkAll: function() {
+                const boxes = document.querySelectorAll('.decomp-box');
+                const allDone = Array.from(boxes).every(b => b.classList.contains('done'));
+                if(allDone) {
+                    document.getElementById('decomp-msg').textContent = "Hebat! Anda berhasil memecah masalah besar menjadi tugas kecil!";
+                    audio.playSuccess();
+                }
+            }
+        };
+
+        // 5B. Pengenalan Pola
+        const polaGame = {
+            check: function(qNum, correctAns) {
+                const input = document.getElementById(`ans-pola-${qNum}`);
+                const res = document.getElementById(`res-pola-${qNum}`);
+                if(parseInt(input.value) === correctAns) {
+                    res.textContent = "✅ Benar!";
+                    res.style.color = "var(--success)";
+                    input.disabled = true;
+                    audio.playCorrect();
+                    
+                    if(qNum < 3) {
+                        document.getElementById(`pattern-q${qNum+1}`).classList.remove('hidden');
+                    } else {
+                        document.getElementById('pattern-success').classList.remove('hidden');
+                        audio.playSuccess();
+                    }
+                } else {
+                    res.textContent = "❌ Coba lagi!";
+                    res.style.color = "var(--error)";
+                    audio.playWrong();
+                }
+            }
+        };
+
+        // 5C. Abstraksi (Click to Select to Target - Mobile Friendly Drop Alternative)
+        const absGame = {
+            items: [
+                {id: 1, text: "Jarak (km)", type: "penting"},
+                {id: 2, text: "Waktu Tempuh", type: "penting"},
+                {id: 3, text: "Warna Rumah di Jalan", type: "tidak"},
+                {id: 4, text: "Kondisi Macet", type: "penting"},
+                {id: 5, text: "Merek Motor Orang Lain", type: "tidak"}
+            ],
+            selectedItem: null,
+            init: function() {
+                const container = document.getElementById('abs-items');
+                container.innerHTML = '';
+                this.items.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.className = 'btn-secondary';
+                    btn.textContent = item.text;
+                    btn.id = `abs-item-${item.id}`;
+                    btn.onclick = () => this.selectItem(item, btn);
+                    container.appendChild(btn);
+                });
+            },
+            selectItem: function(item, btnElement) {
+                // reset visuals
+                document.querySelectorAll('#abs-items button').forEach(b => b.style.outline = 'none');
+                this.selectedItem = { ...item, btnElement };
+                btnElement.style.outline = '3px solid var(--navy)';
+                audio.playClick();
+            },
+            handleZoneClick: function(zoneType) {
+                if(!this.selectedItem) return;
+                
+                const targetZone = document.getElementById(`zone-${zoneType}`);
+                const div = document.createElement('div');
+                div.className = 'draggable'; // visually similar
+                div.style.padding = '0.5rem';
+                div.textContent = this.selectedItem.text;
+                div.dataset.type = this.selectedItem.type;
+                targetZone.appendChild(div);
+                
+                this.selectedItem.btnElement.remove();
+                this.selectedItem = null;
+                audio.playClick();
+            },
+            check: function() {
+                let score = 0;
+                let total = this.items.length;
+                
+                ['penting', 'tidak'].forEach(zone => {
+                    const elts = document.getElementById(`zone-${zone}`).querySelectorAll('div[data-type]');
+                    elts.forEach(el => {
+                        if(el.dataset.type === zone) score++;
+                    });
+                });
+
+                const feedback = document.getElementById('abs-feedback');
+                if(score === total) {
+                    feedback.textContent = "Sempurna! Anda berhasil membedakan informasi penting dan tidak penting.";
+                    feedback.style.color = "var(--success)";
+                    audio.playSuccess();
+                } else {
+                    feedback.textContent = `Skor: ${score}/${total}. Masih ada yang keliru, coba refresh halaman.`;
+                    feedback.style.color = "var(--error)";
+                    audio.playWrong();
+                }
+            }
+        };
+
+        // 5D. Algoritma (Touch/Mouse Sortable Logic)
+        const algoGame = {
+            steps: [
+                "Campurkan bumbu",
+                "Rebus air hingga mendidih",
+                "Sajikan mie selagi hangat",
+                "Siapkan mie dan panci",
+                "Tiriskan mie",
+                "Masukkan mie ke air mendidih"
+            ],
+            correctOrder: [
+                "Siapkan mie dan panci",
+                "Rebus air hingga mendidih",
+                "Masukkan mie ke air mendidih",
+                "Tiriskan mie",
+                "Campurkan bumbu",
+                "Sajikan mie selagi hangat"
+            ],
+            draggedItem: null,
+            init: function() {
+                const list = document.getElementById('algo-list');
+                list.innerHTML = '';
+                this.steps.forEach((step, index) => {
+                    const li = document.createElement('li');
+                    li.textContent = step;
+                    li.draggable = true;
+                    li.dataset.index = index;
+                    
+                    // Drag Events for Desktop
+                    li.addEventListener('dragstart', (e) => {
+                        this.draggedItem = li;
+                        setTimeout(() => li.classList.add('dragging'), 0);
+                    });
+                    li.addEventListener('dragend', () => {
+                        li.classList.remove('dragging');
+                        this.draggedItem = null;
+                    });
+                    
+                    // Touch Events for Mobile Fallback (Simple Tap to Swap)
+                    li.addEventListener('click', () => {
+                        if(!this.draggedItem) {
+                            this.draggedItem = li;
+                            li.style.background = 'var(--light-blue)';
+                        } else {
+                            // Swap text
+                            const temp = this.draggedItem.textContent;
+                            this.draggedItem.textContent = li.textContent;
+                            li.textContent = temp;
+                            this.draggedItem.style.background = 'var(--white)';
+                            this.draggedItem = null;
+                            audio.playClick();
+                        }
+                    });
+
+                    list.appendChild(li);
+                });
+
+                // Drop Zones for Desktop
+                list.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    const afterElement = this.getDragAfterElement(list, e.clientY);
+                    const draggable = document.querySelector('.dragging');
+                    if (afterElement == null) {
+                        list.appendChild(draggable);
+                    } else {
+                        list.insertBefore(draggable, afterElement);
+                    }
+                });
+            },
+            getDragAfterElement: function(container, y) {
+                const draggableElements = [...container.querySelectorAll('li:not(.dragging)')];
+                return draggableElements.reduce((closest, child) => {
+                    const box = child.getBoundingClientRect();
+                    const offset = y - box.top - box.height / 2;
+                    if (offset < 0 && offset > closest.offset) {
+                        return { offset: offset, element: child };
+                    } else {
+                        return closest;
+                    }
+                }, { offset: Number.NEGATIVE_INFINITY }).element;
+            },
+            check: function() {
+                const currentItems = [...document.querySelectorAll('#algo-list li')].map(li => li.textContent);
+                let isCorrect = true;
+                currentItems.forEach((item, i) => {
+                    if(item !== this.correctOrder[i]) isCorrect = false;
+                });
+
+                const feedback = document.getElementById('algo-feedback');
+                if(isCorrect) {
+                    feedback.textContent = "Luar Biasa! Algoritma sudah terurut dengan benar.";
+                    feedback.style.color = "var(--success)";
+                    audio.playSuccess();
+                } else {
+                    feedback.textContent = "Urutan masih salah. Coba perhatikan lagi urutan logisnya.";
+                    feedback.style.color = "var(--error)";
+                    audio.playWrong();
+                }
+            }
+        };
+
+        /**
+         * 6. QUIZ ENGINE MODULE (15 HOTS Questions)
+         */
+        const quizData = [
+            // Dekomposisi
+            { q: "Ketua OSIS ingin mengadakan pensi. Langkah berpikir komputasional yang paling tepat dilakukan pertama kali adalah...", options: ["Membeli panggung", "Membagi kepanitiaan (Seksi Acara, Dana, dll)", "Mencari artis", "Menentukan harga tiket"], ans: 1 },
+            { q: "Dalam membuat robot pemungut sampah, memecah masalah menjadi sistem sensor, sistem penggerak, dan sistem capit adalah contoh penerapan...", options: ["Algoritma", "Abstraksi", "Dekomposisi", "Pengenalan Pola"], ans: 2 },
+            { q: "Andi kesulitan merakit komputer. Ia memecah prosesnya menjadi: pasang prosesor, pasang RAM, pasang kabel. Ini disebut...", options: ["Dekomposisi", "Sistem komputer", "Pola", "Algoritma"], ans: 0 },
+            
+            // Pola
+            { q: "Siska menyadari bahwa setiap cuaca mendung dan angin kencang, selalu turun hujan deras. Kemampuan Siska disebut...", options: ["Abstraksi", "Pengenalan Pola", "Dekomposisi", "Algoritma"], ans: 1 },
+            { q: "Sebuah aplikasi merekomendasikan video berdasarkan apa yang sering ditonton user sebelumnya. Fitur ini menggunakan konsep...", options: ["Pengenalan Pola", "Dekomposisi", "Desain UI", "Jaringan"], ans: 0 },
+            { q: "Budi melihat antrian kantin selalu panjang jam 12.00, tapi sepi jam 12.30. Ia memutuskan makan jam 12.30. Budi menggunakan...", options: ["Pengenalan Pola", "Keberuntungan", "Abstraksi", "Algoritma"], ans: 0 },
+            
+            // Abstraksi
+            { q: "Saat melihat peta rute TransJakarta, peta hanya menunjukkan garis warna dan nama halte tanpa menggambar gedung di sekitarnya. Ini adalah contoh...", options: ["Dekomposisi", "Abstraksi", "Pola", "Algoritma"], ans: 1 },
+            { q: "Dalam menghitung kecepatan mobil, kita hanya butuh jarak dan waktu tempuh, mengabaikan warna mobil. Ini disebut...", options: ["Abstraksi", "Pengenalan Pola", "Dekomposisi", "Tebakan"], ans: 0 },
+            { q: "Merangkum buku cerita menjadi satu paragraf sinopsis yang memuat inti cerita adalah penerapan...", options: ["Algoritma", "Dekomposisi", "Abstraksi", "Pengenalan Pola"], ans: 2 },
+            
+            // Algoritma
+            { q: "Langkah-langkah yang sistematis dan terurut untuk membuat kue bolu disebut...", options: ["Dekomposisi", "Resep", "Algoritma", "Pola"], ans: 2 },
+            { q: "Apa ciri utama dari sebuah algoritma yang baik?", options: ["Harus panjang", "Memiliki urutan logis yang jelas", "Menggunakan bahasa mesin", "Boleh diacak urutannya"], ans: 1 },
+            { q: "Budi tersesat. Satpam memberitahunya: 'Jalan lurus 100m, belok kiri di perempatan, tujuan di kanan jalan'. Ini adalah...", options: ["Algoritma rute", "Abstraksi rute", "Pola rute", "Dekomposisi"], ans: 0 },
+            
+            // Campuran HOTS
+            { q: "Kasus: Mengatasi laptop yang tiba-tiba mati. Langkah 1: Cek baterai, Langkah 2: Cek kabel, Langkah 3: Tekan power. Proses ini lebih mengarah pada...", options: ["Abstraksi masalah", "Menyusun algoritma troubleshooting", "Pengenalan pola kerusakan", "Dekomposisi hardware"], ans: 1 },
+            { q: "Dokter mendiagnosis penyakit pasien dengan melihat gejala demam dan batuk yang mirip dengan 5 pasien sebelumnya. Dokter menggunakan...", options: ["Dekomposisi", "Abstraksi", "Pengenalan Pola", "Algoritma"], ans: 2 },
+            { q: "Inti dari Berpikir Komputasional adalah...", options: ["Berpikir seperti komputer", "Bisa coding HTML", "Menyelesaikan masalah secara sistematis dan logis", "Bisa merakit PC"], ans: 2 }
+        ];
+
+        const quizEngine = {
+            currentQ: 0,
+            score: 0,
+            questions: [],
+            
+            start: function() {
+                // Shuffle questions
+                this.questions = quizData.sort(() => Math.random() - 0.5);
+                this.currentQ = 0;
+                this.score = 0;
+                
+                document.getElementById('quiz-intro').classList.add('hidden');
+                document.getElementById('quiz-result').classList.add('hidden');
+                document.getElementById('quiz-container').classList.remove('hidden');
+                
+                this.render();
+            },
+            render: function() {
+                if(this.currentQ >= this.questions.length) {
+                    this.finish();
+                    return;
+                }
+                
+                const q = this.questions[this.currentQ];
+                document.getElementById('quiz-progress').textContent = `Soal ${this.currentQ + 1} / ${this.questions.length}`;
+                document.getElementById('quiz-score-live').textContent = `Skor: ${Math.round((this.score / this.questions.length)*100)}`;
+                document.getElementById('quiz-question').textContent = q.q;
+                
+                const optionsDiv = document.getElementById('quiz-options');
+                optionsDiv.innerHTML = '';
+                
+                q.options.forEach((opt, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'quiz-option';
+                    btn.textContent = opt;
+                    btn.onclick = () => this.checkAnswer(index, btn, q.ans);
+                    optionsDiv.appendChild(btn);
+                });
+            },
+            checkAnswer: function(selectedIndex, btn, correctIndex) {
+                // disable all
+                const buttons = document.querySelectorAll('.quiz-option');
+                buttons.forEach(b => b.disabled = true);
+                
+                if(selectedIndex === correctIndex) {
+                    btn.classList.add('correct');
+                    this.score++;
+                    audio.playCorrect();
+                } else {
+                    btn.classList.add('wrong');
+                    buttons[correctIndex].classList.add('correct');
+                    audio.playWrong();
+                }
+                
+                setTimeout(() => {
+                    this.currentQ++;
+                    this.render();
+                }, 1500);
+            },
+            finish: function() {
+                document.getElementById('quiz-container').classList.add('hidden');
+                document.getElementById('quiz-result').classList.remove('hidden');
+                
+                const finalScore = Math.round((this.score / this.questions.length) * 100);
+                
+                // Animate score
+                let cur = 0;
+                const scoreEl = document.getElementById('final-score');
+                const timer = setInterval(() => {
+                    cur += 2;
+                    if(cur >= finalScore) {
+                        cur = finalScore;
+                        clearInterval(timer);
+                        
+                        // Check certificate
+                        if(finalScore >= 80) {
+                            document.getElementById('cert-container').classList.remove('hidden');
+                            audio.playSuccess();
+                        } else {
+                            document.getElementById('cert-container').classList.add('hidden');
+                        }
+                    }
+                    scoreEl.textContent = cur;
+                }, 20);
+
+                // Save to local storage
+                storage.data.quizScore = finalScore;
+                storage.save();
+            }
+        };
+
+        /**
+         * 7. REFLECTION MODULE
+         */
+        const reflEngine = {
+            submit: function(e) {
+                e.preventDefault();
+                const text = document.getElementById('ref-text').value;
+                const emoji = document.querySelector('input[name="emoji"]:checked').value;
+                
+                storage.data.reflection = { emoji, text };
+                storage.save();
+                
+                audio.playSuccess();
+            }
+        };
+
+        /**
+         * 8. INIT APP
+         */
+        window.addEventListener('DOMContentLoaded', () => {
+            storage.load();
+            absGame.init();
+            algoGame.init();
+        });
+
+    </script>
+</body>
+</html>
